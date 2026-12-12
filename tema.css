@@ -1,0 +1,69 @@
+/* Portal Warga RT - polish bersama (tema.css)
+   Dimuat setelah <style> bawaan tiap halaman.
+   Style sidebar admin ada inline di tiap halaman admin. */
+
+:root {
+  --brand: #0e8f8a;
+  --brand-dark: #0a6f6c;
+  --brand-deep: #0b4a4d;
+  --brand-tint: #e3f4f2;
+  --accent: #f2a33a;
+  --accent-dark: #d98a1f;
+  --ink: #12353a;
+  --muted: #64797c;
+  --line: #e4eceb;
+  --paper: #f4f8f8;
+  --ring: 0 0 0 3px rgba(14, 143, 138, .22);
+  --shadow-sm: 0 1px 2px rgba(11, 74, 77, .06), 0 4px 14px rgba(11, 74, 77, .05);
+  --shadow-md: 0 10px 30px rgba(11, 74, 77, .10);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgba(14, 143, 138, .22); }
+
+/* Fokus yang jelas untuk keyboard, nyaman untuk warga lansia */
+:focus-visible { outline: none; box-shadow: var(--ring); border-radius: 10px; }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--brand) !important;
+  box-shadow: var(--ring);
+}
+
+/* Tombol: transisi halus dan respons tekan */
+button, .btn, [class*="btn"] {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease,
+              box-shadow .18s ease, transform .18s ease;
+}
+button:active, [class*="btn"]:active { transform: translateY(1px) scale(.99); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Sidebar: gradasi teal dalam, tata letak tidak berubah */
+.sidebar {
+  background: linear-gradient(185deg, #0e5a5c 0%, #0b4a4d 55%, #083a3d 100%) !important;
+  box-shadow: 4px 0 24px rgba(8, 58, 61, .12);
+}
+.sidebar a { transition: background-color .18s ease, transform .18s ease; }
+
+/* Tabel dan kartu data lebih lembut */
+table { border-collapse: collapse; }
+th { letter-spacing: .02em; }
+tbody tr { transition: background-color .15s ease; }
+tbody tr:hover { background: rgba(14, 143, 138, .045); }
+
+/* Scrollbar tipis */
+* { scrollbar-width: thin; scrollbar-color: #b9d6d3 transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #b9d6d3; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Hormati pengaturan "kurangi animasi" */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

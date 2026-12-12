@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -705,7 +704,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="tema.css">
   <style id="sidebar-theme">
     /* Sidebar admin: ikon SVG + state aktif seragam (inline agar tidak tergantung css/style.css) */
     .sidebar { background: linear-gradient(185deg, #0e5a5c 0%, #0b4a4d 55%, #083a3d 100%) !important; }
@@ -716,7 +715,8 @@
     }
     .sidebar .brand-icon svg { width: 24px; height: 24px; }
     .sidebar .brand-icon { color: #fff; }
-    .sidebar .nav-icon { width: 24px; height: 24px; font-size: 0; opacity: .9; }
+    .sidebar .nav-icon { width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.07); background: color-mix(in srgb, currentColor 16%, transparent); font-size: 0; opacity: 1; }
+    .sidebar .nav-icon svg { width: 19px; height: 19px; }
     .sidebar .nav-item, .sidebar .nav-menu a {
       display: flex; align-items: center; gap: 12px; border-radius: 12px;
       color: rgba(255,255,255,.86); transition: background-color .18s ease, color .18s ease;
@@ -726,8 +726,21 @@
       background: rgba(255,255,255,.15) !important; color: #fff !important; font-weight: 700;
       box-shadow: inset 3px 0 0 #f2a33a;
     }
-    .sidebar .nav-item.active .nav-icon, .sidebar .nav-menu a.active .nav-icon { color: #f2a33a; opacity: 1; }
+    .sidebar a[href="admin.html"] .nav-icon { color: #7ee3da; }
+    .sidebar a[href="kelola-pengumuman.html"] .nav-icon { color: #ffc46b; }
+    .sidebar a[href="kelola-pelayanan.html"] .nav-icon { color: #8fd0ff; }
+    .sidebar a[href="kelola-pengaduan.html"] .nav-icon { color: #ff9db3; }
+    .sidebar a[href="kelola-kontak.html"] .nav-icon { color: #9be58f; }
+    .sidebar a[href="kelola-warga.html"] .nav-icon { color: #c9aaff; }
+    .sidebar a[href="pengumuman.html"] .nav-icon { color: #8fd0ff; }
+    .sidebar a[href="pelayanan.html"] .nav-icon { color: #ffc46b; }
+    .sidebar a[href="profil.html"] .nav-icon { color: #c9aaff; }
+    .sidebar a[href="index.html"] .nav-icon { color: #7ee3da; }
   </style>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js">
 </head>
 
 <body>
