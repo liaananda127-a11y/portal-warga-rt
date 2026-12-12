@@ -1,0 +1,79 @@
+rules_version = '2';
+
+// DRAFT - cocokkan dengan kode portal-warga-rt, lalu UJI di Firebase Console
+// (Firestore > Rules > Rules Playground) sebelum di-publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Admin = dokumen roles/{uid} dengan role == "admin".
+    // Dokumen roles hanya boleh dibuat lewat Firebase Console.
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/roles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.role == "admin";
+    }
+
+    // Role: warga hanya boleh membaca role miliknya. Tidak ada yang bisa menulis dari web.
+    match /roles/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // Profil warga: pemilik boleh baca/tulis, admin boleh baca semua.
+    match /profil/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid);
+      allow delete: if isAdmin();
+    }
+
+    // Dipakai kelola-warga.html hanya untuk membaca email.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // Pengaduan: warga membuat dan membaca miliknya; admin mengelola semua.
+    match /pengaduan/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == "Menunggu";
+      allow update, delete: if isAdmin();
+    }
+
+    // Pengajuan layanan: pola sama dengan pengaduan.
+    match /pengajuan/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == "Menunggu";
+      allow update, delete: if isAdmin();
+    }
+
+    // Pengumuman: yang aktif boleh dibaca siapa saja (untuk beranda publik).
+    // Kalau mau khusus warga login, ganti "true" dengan "signedIn()".
+    match /pengumuman/{id} {
+      allow read: if isAdmin() || resource.data.aktif == true;
+      allow write: if isAdmin();
+    }
+
+    // Pengaturan (kontak pengurus dll.): warga login boleh baca, admin yang menulis.
+    match /pengaturan/{doc} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Selain itu, tolak.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
