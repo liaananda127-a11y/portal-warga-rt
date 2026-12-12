@@ -706,6 +706,28 @@
     }
   </style>
   <link rel="stylesheet" href="css/style.css">
+  <style id="sidebar-theme">
+    /* Sidebar admin: ikon SVG + state aktif seragam (inline agar tidak tergantung css/style.css) */
+    .sidebar { background: linear-gradient(185deg, #0e5a5c 0%, #0b4a4d 55%, #083a3d 100%) !important; }
+    .sidebar .nav-icon, .sidebar .brand-icon { display: inline-grid; place-items: center; flex: none; }
+    .sidebar .nav-icon svg, .sidebar .brand-icon svg {
+      width: 20px; height: 20px; fill: none !important; stroke: currentColor;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .sidebar .brand-icon svg { width: 24px; height: 24px; }
+    .sidebar .brand-icon { color: #fff; }
+    .sidebar .nav-icon { width: 24px; height: 24px; font-size: 0; opacity: .9; }
+    .sidebar .nav-item, .sidebar .nav-menu a {
+      display: flex; align-items: center; gap: 12px; border-radius: 12px;
+      color: rgba(255,255,255,.86); transition: background-color .18s ease, color .18s ease;
+    }
+    .sidebar .nav-item:hover, .sidebar .nav-menu a:hover { background: rgba(255,255,255,.09) !important; color: #fff !important; }
+    .sidebar .nav-item.active, .sidebar .nav-menu a.active {
+      background: rgba(255,255,255,.15) !important; color: #fff !important; font-weight: 700;
+      box-shadow: inset 3px 0 0 #f2a33a;
+    }
+    .sidebar .nav-item.active .nav-icon, .sidebar .nav-menu a.active .nav-icon { color: #f2a33a; opacity: 1; }
+  </style>
 </head>
 
 <body>
