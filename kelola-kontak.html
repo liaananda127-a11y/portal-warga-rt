@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --green: #16845b; --dark: #10583f; --bg: #f5f7f6; --text: #25352c; --muted: #849087; --border: #e7ece8; }
+    :root { --green: #0e8f8a; --dark: #0b4a4d; --bg: #f4f8f8; --text: #12353a; --muted: #64797c; --border: #e4eceb; }
     body { font-family: "Plus Jakarta Sans", sans-serif; background: var(--bg); color: var(--text); }
     a { text-decoration: none; color: inherit; }
     button, input { font: inherit; }
@@ -17,18 +17,18 @@
     .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 30px; border-bottom: 1px solid rgba(255,255,255,.12); }
     .brand-icon { width: 43px; height: 43px; display: grid; place-items: center; background: rgba(255,255,255,.13); border-radius: 14px; font-size: 24px; flex-shrink: 0; }
     .brand-name { font-size: 14px; font-weight: 800; }
-    .brand-caption { font-size: 10px; color: #c1e5d1; margin-top: 5px; }
-    .nav-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; color: #a6d2b9; padding: 25px 12px 11px; }
+    .brand-caption { font-size: 10px; color: #c4e6e3; margin-top: 5px; }
+    .nav-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; color: #a2d3cf; padding: 25px 12px 11px; }
     .nav-list { display: grid; gap: 6px; }
-    .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 13px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #d9eee1; transition: background .2s; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 13px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #c4e6e3; transition: background .2s; }
     .nav-item:hover, .nav-item.active { background: rgba(255,255,255,.14); color: white; }
     .nav-icon { width: 22px; text-align: center; font-size: 17px; flex-shrink: 0; }
     .sidebar-bottom { margin-top: auto; padding-top: 25px; }
     .admin-mini { display: flex; align-items: center; gap: 10px; padding: 13px 10px; background: rgba(255,255,255,.09); border-radius: 12px; margin-bottom: 12px; }
-    .avatar { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: #c7ead5; color: var(--dark); display: grid; place-items: center; font-size: 15px; font-weight: 800; }
+    .avatar { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: #c4e6e3; color: var(--dark); display: grid; place-items: center; font-size: 15px; font-weight: 800; }
     .admin-info { min-width: 0; }
     .admin-info strong { display: block; font-size: 11px; overflow-wrap: anywhere; }
-    .admin-info span { display: block; font-size: 10px; color: #c1e5d1; margin-top: 4px; }
+    .admin-info span { display: block; font-size: 10px; color: #c4e6e3; margin-top: 4px; }
     .sidebar-logout { width: 100%; background: transparent; color: #ffdddd; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 11px; font-size: 12px; font-weight: 700; text-align: left; cursor: pointer; }
     .sidebar-logout:hover { background: rgba(255,255,255,.09); }
 
@@ -41,23 +41,23 @@
 
     .notice { display: none; padding: 13px 16px; border-radius: 10px; font-size: 12px; line-height: 1.7; margin-bottom: 18px; }
     .notice.error { display: block; background: #fff0f0; color: #a52b2b; }
-    .notice.success { display: block; background: #eaf7ed; color: #217346; }
+    .notice.success { display: block; background: #e3f4f2; color: #217346; }
 
     .panel { background: white; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 25px; }
-    .panel-heading { padding: 22px; border-bottom: 1px solid #edf1ed; }
+    .panel-heading { padding: 22px; border-bottom: 1px solid #e4eceb; }
     .panel-heading h2 { font-size: 15px; margin-bottom: 7px; }
     .panel-heading p { color: var(--muted); font-size: 11px; line-height: 1.8; }
     .form-body { padding: 22px; }
     .form-group { margin-bottom: 18px; }
     .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 9px; }
-    .form-group input { width: 100%; padding: 12px 13px; border: 1px solid #dce6dd; border-radius: 9px; background: white; color: var(--text); font-size: 12px; outline: none; }
-    .form-group input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(22,132,91,.09); }
+    .form-group input { width: 100%; padding: 12px 13px; border: 1px solid #d6e3e1; border-radius: 9px; background: white; color: var(--text); font-size: 12px; outline: none; }
+    .form-group input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(14,143,138,.09); }
     .hint { color: var(--muted); font-size: 11px; line-height: 1.7; margin-top: 7px; }
     .btn { padding: 12px 17px; border: none; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--green); color: white; }
     .btn:hover { background: var(--dark); }
     .btn:disabled { opacity: .6; cursor: wait; }
-    .preview { background: #f5f7f6; border-radius: 10px; padding: 14px 16px; font-size: 12px; line-height: 1.8; }
-    footer { text-align: center; padding: 25px 20px; color: #89948d; font-size: 10px; }
+    .preview { background: #f4f8f8; border-radius: 10px; padding: 14px 16px; font-size: 12px; line-height: 1.8; }
+    footer { text-align: center; padding: 25px 20px; color: #64797c; font-size: 10px; }
     .overlay { display: none; }
 
     @media (max-width: 850px) {
@@ -70,6 +70,7 @@
       .content { padding: 22px 14px 30px; }
     }
   </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
