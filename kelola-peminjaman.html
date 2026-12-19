@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Kelola Peminjaman — Admin Portal Warga RT</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; color: var(--primary); text-decoration: none; font-size: 17px; }
+    .nav-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--primary); }
+    main {
+      max-width: 1080px;
+      margin: 28px auto;
+      padding: 0 20px 48px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .subtitle { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .toolbar button {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toolbar button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .title { font-weight: 700; font-size: 16px; }
+    .meta { font-size: 13px; color: var(--muted); margin: 3px 0; }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .badge.Menunggu { background: #fef3c7; color: #92400e; }
+    .badge.Disetujui { background: #dcfce7; color: #166534; }
+    .badge.Ditolak { background: #fee2e2; color: #991b1b; }
+    .badge.Selesai { background: #dbeafe; color: #1e40af; }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .actions input {
+      flex: 1;
+      min-width: 180px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+    }
+    .btn {
+      padding: 7px 12px;
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-approve { background: #16a34a; color: #fff; }
+    .btn-reject { background: #dc2626; color: #fff; }
+    .btn-done { background: #2563eb; color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="./admin.html">Admin Portal RT</a>
+      <nav class="nav-links">
+        <a href="./admin.html">Dashboard Admin</a>
+        <a href="./kelola-pengaduan.html">Pengaduan</a>
+        <a href="./kelola-pengumuman.html">Pengumuman</a>
+        <a href="./kelola-warga.html">Warga</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Kelola Peminjaman Inventaris</h1>
+    <p class="subtitle">Verifikasi pengajuan peminjaman barang inventaris RT dari warga.</p>
+
+    <div class="toolbar" id="filter-bar">
+      <button type="button" class="active" data-status="Semua">Semua</button>
+      <button type="button" data-status="Menunggu">Menunggu</button>
+      <button type="button" data-status="Disetujui">Disetujui</button>
+      <button type="button" data-status="Ditolak">Ditolak</button>
+      <button type="button" data-status="Selesai">Selesai</button>
+    </div>
+
+    <div id="list-admin">
+      <p class="meta">Memuat daftar pengajuan...</p>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import {
+      collection,
+      doc,
+      onSnapshot,
+      orderBy,
+      query,
+      updateDoc
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const listEl = document.getElementById("list-admin");
+    const filterBar = document.getElementById("filter-bar");
+
+    let allDocs = [];
+    let currentFilter = "Semua";
+
+    const escapeHtml = (str = "") =>
+      String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+
+    const renderList = () => {
+      const filtered =
+        currentFilter === "Semua"
+          ? allDocs
+          : allDocs.filter((item) => (item.status || "Menunggu") === currentFilter);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="card"><p class="meta" style="margin:0;">Tidak ada pengajuan untuk status ini.</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((d) => {
+          const status = escapeHtml(d.status || "Menunggu");
+          return `
+            <article class="card" data-id="${escapeHtml(d.id)}">
+              <div class="card-top">
+                <div>
+                  <div class="title">${escapeHtml(d.barang)} (${escapeHtml(d.jumlah)}) — ${escapeHtml(d.nama || d.email)}</div>
+                  <p class="meta">Jadwal: ${escapeHtml(d.tanggalPinjam)} s.d. ${escapeHtml(d.tanggalKembali)}</p>
+                  <p class="meta">Keperluan: ${escapeHtml(d.keperluan)}</p>
+                </div>
+                <span class="badge ${status}">${status}</span>
+              </div>
+              <div class="actions">
+                <input type="text" class="input-catatan" placeholder="Catatan admin (opsional)" value="${escapeHtml(d.catatanAdmin || "")}" />
+                <button class="btn btn-approve" type="button" data-action="Disetujui">Setujui</button>
+                <button class="btn btn-reject" type="button" data-action="Ditolak">Tolak</button>
+                <button class="btn btn-done" type="button" data-action="Selesai">Tandai Selesai</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    };
+
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-status]");
+      if (!btn) return;
+      currentFilter = btn.dataset.status;
+      filterBar.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderList();
+    });
+
+    listEl.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const card = btn.closest("article[data-id]");
+      const id = card.dataset.id;
+      const catatan = card.querySelector(".input-catatan").value.trim();
+      const statusBaru = btn.dataset.action;
+
+      btn.disabled = true;
+      try {
+        await updateDoc(doc(db, "peminjaman", id), {
+          status: statusBaru,
+          catatanAdmin: catatan
+        });
+      } catch (err) {
+        console.error(err);
+        alert("Gagal memperbarui status peminjaman. Periksa izin Firestore.");
+        btn.disabled = false;
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = "./login.html";
+        return;
+      }
+
+      const q = query(collection(db, "peminjaman"), orderBy("createdAt", "desc"));
+      onSnapshot(
+        q,
+        (snapshot) => {
+          allDocs = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+          renderList();
+        },
+        (err) => {
+          console.error(err);
+          listEl.innerHTML = `<div class="card"><p class="meta" style="margin:0;">Tidak dapat membaca koleksi <code>peminjaman</code>. Pastikan rules Firestore mengizinkan admin membaca data.</p></div>`;
+        }
+      );
+    });
+  </script>
+</body>
+</html>
