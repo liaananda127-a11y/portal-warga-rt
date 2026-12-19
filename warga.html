@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e8f8a">
 
   <title>Dashboard Warga | Portal RT</title>
 
+  <link rel="manifest" href="./manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -314,9 +316,10 @@
       font-size: 11px;
       color: var(--muted);
     }
+
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 17px;
     }
 
@@ -337,14 +340,12 @@
       color: var(--muted);
     }
 
-    @media (max-width: 550px) {
-      .summary-grid {
-        grid-template-columns: 1fr;
-      }
-    }
     @media (max-width: 800px) {
       .menu-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .summary-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -429,10 +430,11 @@
 
       <p>
         Selamat datang di Portal Informasi dan Pelayanan Warga RT.
-        Temukan pengumuman terbaru dan akses informasi pelayanan
-        warga melalui menu yang tersedia.
+        Temukan pengumuman terbaru, ajukan peminjaman inventaris, dan
+        akses informasi pelayanan warga melalui menu yang tersedia.
       </p>
     </section>
+
     <!-- Ringkasan status -->
     <section class="section">
       <div class="summary-grid">
@@ -444,8 +446,13 @@
           <h3>📣 Pengaduan</h3>
           <p id="ringkasPengaduan">Memuat...</p>
         </div>
+        <div class="summary-card">
+          <h3>🔑 Peminjaman</h3>
+          <p id="ringkasPeminjaman">Memuat...</p>
+        </div>
       </div>
     </section>
+
     <!-- Menu utama -->
     <section class="section">
       <div class="section-heading">
@@ -476,6 +483,7 @@
           </p>
           <span class="menu-arrow">Lihat pelayanan →</span>
         </a>
+
         <a href="pengaduan.html" class="menu-card">
           <div class="menu-icon">📣</div>
           <h3>Pengaduan</h3>
@@ -485,6 +493,17 @@
           </p>
           <span class="menu-arrow">Buat pengaduan →</span>
         </a>
+
+        <a href="peminjaman.html" class="menu-card">
+          <div class="menu-icon">🔑</div>
+          <h3>Peminjaman Inventaris</h3>
+          <p>
+            Ajukan peminjaman tenda, kursi, meja, atau sound system
+            dan pantau status persetujuannya.
+          </p>
+          <span class="menu-arrow">Ajukan peminjaman →</span>
+        </a>
+
         <a href="index.html" class="menu-card">
           <div class="menu-icon">🏡</div>
           <h3>Beranda Portal</h3>
@@ -561,7 +580,7 @@
 
       currentUser = user;
 
-            // Sementara pakai username, lalu diganti nama lengkap dari profil
+      // Sementara pakai username, lalu diganti nama lengkap dari profil
       userName.textContent =
         user.displayName ||
         (user.email ? user.email.split("@")[0] : "Warga");
@@ -570,6 +589,7 @@
       muatRingkasan(user);
       loadAnnouncements();
     });
+
     // Mengambil nama lengkap dari koleksi profil
     async function muatNamaProfil(user) {
       try {
@@ -585,11 +605,13 @@
         console.error("Gagal memuat nama profil:", error);
       }
     }
-        // Menghitung status pengajuan dan pengaduan milik warga
+
+    // Menghitung status pengajuan, pengaduan, dan peminjaman milik warga
     async function muatRingkasan(user) {
       const daftar = [
-        { koleksi: "pengajuan", id: "ringkasPengajuan" },
-        { koleksi: "pengaduan", id: "ringkasPengaduan" }
+        { koleksi: "pengajuan", field: "userId", id: "ringkasPengajuan" },
+        { koleksi: "pengaduan", field: "userId", id: "ringkasPengaduan" },
+        { koleksi: "peminjaman", field: "uid", id: "ringkasPeminjaman" }
       ];
 
       for (const item of daftar) {
@@ -597,21 +619,21 @@
 
         try {
           const snap = await getDocs(
-            query(collection(db, item.koleksi), where("userId", "==", user.uid))
+            query(collection(db, item.koleksi), where(item.field, "==", user.uid))
           );
 
           let menunggu = 0, diproses = 0, selesai = 0;
 
           snap.forEach((d) => {
-            const status = d.data().status;
-            if (status === "Diproses") diproses++;
+            const status = String(d.data().status || "");
+            if (status === "Diproses" || status === "Disetujui") diproses++;
             else if (status === "Selesai") selesai++;
-            else menunggu++;
+            else if (status !== "Ditolak") menunggu++;
           });
 
           el.textContent = snap.size === 0
             ? "Belum ada data"
-            : `${menunggu} menunggu · ${diproses} diproses · ${selesai} selesai`;
+            : `${menunggu} menunggu · ${diproses} aktif · ${selesai} selesai`;
 
         } catch (error) {
           console.error("Gagal memuat ringkasan:", item.koleksi, error);
@@ -619,6 +641,7 @@
         }
       }
     }
+
     // Menampilkan pesan status
     function showState(icon, message, showRetry = false) {
       announcementList.replaceChildren();
