@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e8f8a">
 
   <title>Dashboard Admin | Portal RT</title>
 
+  <link rel="manifest" href="./manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -418,21 +420,10 @@
       font-size: 21px;
     }
 
-    .icon-green {
-      background: #e3f4f2;
-    }
-
-    .icon-blue {
-      background: #e9f1ff;
-    }
-
-    .icon-orange {
-      background: #fff2df;
-    }
-
-    .icon-purple {
-      background: #f0eaff;
-    }
+    .icon-green { background: #e3f4f2; }
+    .icon-blue { background: #e9f1ff; }
+    .icon-orange { background: #fff2df; }
+    .icon-purple { background: #f0eaff; }
 
     .summary-symbol {
       font-size: 11px;
@@ -462,7 +453,7 @@
     /* MENU CARDS */
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
@@ -660,26 +651,11 @@
         padding: 0 18px;
       }
 
-      .topbar h1 {
-        font-size: 14px;
-      }
-
-      .topbar p {
-        font-size: 10px;
-      }
-
-      .content {
-        padding: 22px 18px 30px;
-      }
-
-      .welcome {
-        padding: 25px;
-      }
-
-      .welcome-illustration {
-        font-size: 45px;
-        padding: 5px;
-      }
+      .topbar h1 { font-size: 14px; }
+      .topbar p { font-size: 10px; }
+      .content { padding: 22px 18px 30px; }
+      .welcome { padding: 25px; }
+      .welcome-illustration { font-size: 45px; padding: 5px; }
 
       .overlay.show {
         display: block;
@@ -691,50 +667,17 @@
     }
 
     @media (max-width: 520px) {
-      .online-badge {
-        display: none;
-      }
-
-      .welcome {
-        padding: 23px 20px;
-      }
-
-      .welcome-illustration {
-        display: none;
-      }
-
-      .summary-grid,
-      .menu-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .summary-card {
-        padding: 19px;
-      }
-
-      .summary-top {
-        margin-bottom: 12px;
-      }
-
-      .summary-number {
-        font-size: 28px;
-      }
-
-      .section-heading h2 {
-        font-size: 15px;
-      }
-
-      .announcement-top {
-        flex-direction: column;
-      }
-
-      .content {
-        padding: 19px 13px 25px;
-      }
-
-      .topbar {
-        padding: 0 13px;
-      }
+      .online-badge { display: none; }
+      .welcome { padding: 23px 20px; }
+      .welcome-illustration { display: none; }
+      .summary-grid, .menu-grid { grid-template-columns: 1fr; }
+      .summary-card { padding: 19px; }
+      .summary-top { margin-bottom: 12px; }
+      .summary-number { font-size: 28px; }
+      .section-heading h2 { font-size: 15px; }
+      .announcement-top { flex-direction: column; }
+      .content { padding: 19px 13px 25px; }
+      .topbar { padding: 0 13px; }
     }
   </style>
   <link rel="stylesheet" href="tema.css">
@@ -763,6 +706,7 @@
     .sidebar a[href="kelola-pengumuman.html"] .nav-icon { color: #ffc46b; }
     .sidebar a[href="kelola-pelayanan.html"] .nav-icon { color: #8fd0ff; }
     .sidebar a[href="kelola-pengaduan.html"] .nav-icon { color: #ff9db3; }
+    .sidebar a[href="kelola-peminjaman.html"] .nav-icon { color: #a3e635; }
     .sidebar a[href="kelola-kontak.html"] .nav-icon { color: #9be58f; }
     .sidebar a[href="kelola-warga.html"] .nav-icon { color: #c9aaff; }
     .sidebar a[href="pengumuman.html"] .nav-icon { color: #8fd0ff; }
@@ -806,6 +750,10 @@
         <a href="kelola-pengaduan.html" class="nav-item">
           <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
           <span>Kelola Pengaduan</span>
+        </a>
+        <a href="kelola-peminjaman.html" class="nav-item">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M16 7l3 3M14 9l2 2"/></svg></span>
+          <span>Kelola Peminjaman</span>
         </a>
         <a href="kelola-kontak.html" class="nav-item">
           <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
@@ -891,9 +839,8 @@
             <h2>Selamat datang, <span id="userName">Admin</span>! 👋</h2>
 
             <p>
-              Kelola pengumuman, pantau pengajuan pelayanan, dan lihat
-              informasi warga melalui satu dashboard. Semoga aktivitas
-              pelayanan warga hari ini berjalan lancar.
+              Kelola pengumuman, pantau pengajuan pelayanan, verifikasi peminjaman
+              inventaris, dan lihat informasi warga melalui satu dashboard.
             </p>
           </div>
 
@@ -985,6 +932,16 @@
               <span class="menu-arrow">Buka pengajuan →</span>
             </a>
 
+            <a href="kelola-peminjaman.html" class="menu-card">
+              <div class="menu-icon">🔑</div>
+              <h3>Kelola Peminjaman</h3>
+              <p>
+                Setujui, tolak, atau tandai selesai pengajuan peminjaman
+                inventaris RT dari warga.
+              </p>
+              <span class="menu-arrow">Buka peminjaman →</span>
+            </a>
+
             <a href="kelola-warga.html" class="menu-card">
               <div class="menu-icon">👥</div>
               <h3>Kelola Data Warga</h3>
@@ -1006,10 +963,7 @@
               <p>Informasi aktif yang dapat dilihat oleh warga.</p>
             </div>
 
-            <a
-              href="kelola-pengumuman.html"
-              class="menu-arrow"
-            >Kelola pengumuman →</a>
+            <a href="kelola-pengumuman.html" class="menu-arrow">Kelola pengumuman →</a>
           </div>
 
           <div id="announcementMessage" class="message" role="status"></div>
@@ -1112,8 +1066,7 @@
       try {
         const roleSnapshot = await getDoc(doc(db, "roles", user.uid));
 
-        if (!roleSnapshot.exists() ||
-            roleSnapshot.data().role !== "admin") {
+        if (!roleSnapshot.exists() || roleSnapshot.data().role !== "admin") {
           alert("Akses ditolak. Halaman ini khusus administrator.");
           window.location.replace("warga.html");
           return;
@@ -1136,12 +1089,9 @@
 
       } catch (error) {
         console.error("Gagal memeriksa akses admin:", error);
-
         announcementMessage.textContent =
           "Tidak dapat memverifikasi akses admin. Periksa koneksi dan Firestore Rules.";
-
         announcementMessage.className = "message show error";
-
         showAnnouncementState(
           "⚠️",
           "Dashboard belum dapat dimuat. Silakan periksa koneksi dan muat ulang halaman."
@@ -1200,120 +1150,78 @@
             String(b.tanggal || "").localeCompare(String(a.tanggal || ""))
           );
 
+        activeCount.textContent = announcements.length.toLocaleString("id-ID");
         announcementList.replaceChildren();
 
         if (announcements.length === 0) {
-          showAnnouncementState(
-            "📭",
-            "Belum ada pengumuman aktif saat ini."
-          );
+          showAnnouncementState("📭", "Belum ada pengumuman aktif saat ini.");
           return;
         }
 
-        announcements.slice(0, 3).forEach(renderAnnouncement);
+        announcements.slice(0, 3).forEach(item => {
+          const card = document.createElement("article");
+          card.className = "announcement-card";
+
+          const top = document.createElement("div");
+          top.className = "announcement-top";
+
+          const title = document.createElement("h3");
+          title.textContent = item.judul || "Pengumuman RT";
+
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = item.kategori || "Aktif";
+
+          top.append(title, badge);
+
+          const date = document.createElement("div");
+          date.className = "announcement-date";
+          date.textContent = item.tanggal ? `Tanggal: ${item.tanggal}` : "Terbaru";
+
+          const content = document.createElement("div");
+          content.className = "announcement-content";
+          content.textContent = item.isi || item.deskripsi || "";
+
+          card.append(top, date, content);
+          announcementList.appendChild(card);
+        });
 
       } catch (error) {
         console.error("Gagal memuat pengumuman:", error);
-
-        showAnnouncementState(
-          "⚠️",
-          "Pengumuman belum dapat dimuat. Periksa koneksi dan Firestore Rules.",
-          true
-        );
-
+        showAnnouncementState("⚠️", "Gagal memuat pengumuman dari database.", true);
       } finally {
         isLoading = false;
       }
     }
 
-    // TAMPILKAN PENGUMUMAN
-    function renderAnnouncement(item) {
-      const card = document.createElement("article");
-      card.className = "announcement-card";
-
-      const top = document.createElement("div");
-      top.className = "announcement-top";
-
-      const title = document.createElement("h3");
-      title.textContent = item.judul || "Tanpa judul";
-
-      const badge = document.createElement("span");
-      badge.className = "badge";
-      badge.textContent = "Aktif";
-
-      top.append(title, badge);
-
-      const date = document.createElement("div");
-      date.className = "announcement-date";
-
-      if (item.tanggal) {
-        const parsedDate = new Date(`${item.tanggal}T00:00:00`);
-
-        date.textContent = Number.isNaN(parsedDate.getTime())
-          ? `Tanggal: ${item.tanggal}`
-          : `📅 ${parsedDate.toLocaleDateString("id-ID", {
-              day: "numeric",
-              month: "long",
-              year: "numeric"
-            })}`;
-      } else {
-        date.textContent = "📅 Tanggal belum ditentukan";
-      }
-
-      const content = document.createElement("p");
-      content.className = "announcement-content";
-      content.textContent = item.isi || "Tidak ada isi pengumuman.";
-
-      card.append(top, date, content);
-      announcementList.appendChild(card);
-    }
-
-    // AMBIL STATISTIK
+    // RINGKASAN PENGAJUAN
     async function loadSummary() {
       try {
-        const [announcementSnapshot, requestSnapshot] = await Promise.all([
-          getDocs(query(
-            collection(db, "pengumuman"),
-            where("aktif", "==", true)
-          )),
-          getDocs(collection(db, "pengajuan"))
-        ]);
+        const snap = await getDocs(collection(db, "pelayanan"));
+        let total = 0;
+        let menunggu = 0;
+        let selesai = 0;
 
-        const requests = requestSnapshot.docs.map(item => item.data());
+        snap.forEach(docItem => {
+          total++;
+          const st = String(docItem.data().status || "").toLowerCase();
+          if (st.includes("selesai")) selesai++;
+          else if (st.includes("menunggu") || st === "" || st.includes("pending")) menunggu++;
+        });
 
-        const totalRequests = requests.length;
-
-        const pendingRequests = requests.filter(
-          item => item.status === "Menunggu"
-        ).length;
-
-        const completedRequests = requests.filter(
-          item => item.status === "Selesai"
-        ).length;
-
-        activeCount.textContent = announcementSnapshot.size;
-        requestCount.textContent = totalRequests;
-        pendingCount.textContent = pendingRequests;
-        completedCount.textContent = completedRequests;
-
+        requestCount.textContent = total.toLocaleString("id-ID");
+        pendingCount.textContent = menunggu.toLocaleString("id-ID");
+        completedCount.textContent = selesai.toLocaleString("id-ID");
       } catch (error) {
-        console.error("Gagal memuat ringkasan:", error);
-
-        activeCount.textContent = "—";
-        requestCount.textContent = "—";
-        pendingCount.textContent = "—";
-        completedCount.textContent = "—";
+        console.warn("Tidak dapat memuat ringkasan pelayanan:", error);
       }
     }
 
     // LOGOUT
     logoutBtn.addEventListener("click", async () => {
-      if (!confirm("Yakin ingin keluar dari akun?")) return;
-
       try {
         await signOut(auth);
         window.location.replace("login.html");
-
       } catch (error) {
         console.error("Gagal logout:", error);
         alert("Gagal keluar dari akun. Silakan coba lagi.");
