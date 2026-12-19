@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0e8f8a">
   <meta name="description" content="Portal informasi dan pelayanan warga RT.">
   <title>Portal Warga RT</title>
+  <link rel="manifest" href="./manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -203,7 +204,6 @@
   </style>
 
   <link rel="stylesheet" href="tema.css">
-  <link rel="manifest" href="./manifest.json" />
 </head>
 <body>
   <!-- Ikon SVG (sprite) menggantikan emoji -->
@@ -266,9 +266,9 @@
           <p>Informasi singkat untuk warga</p>
         </div>
         <div class="stats">
-          <div class="stat-card"><div class="stat-icon"><svg class="i"><use href="#i-users"/></svg></div><div><strong>—</strong><span>Jumlah warga</span></div></div>
-          <div class="stat-card"><div class="stat-icon"><svg class="i"><use href="#i-megaphone"/></svg></div><div><strong>—</strong><span>Pengumuman aktif</span></div></div>
-          <div class="stat-card"><div class="stat-icon"><svg class="i"><use href="#i-calendar"/></svg></div><div><strong>—</strong><span>Kegiatan mendatang</span></div></div>
+          <div class="stat-card"><div class="stat-icon"><svg class="i"><use href="#i-users"/></svg></div><div><strong id="stat-warga">—</strong><span>Jumlah warga</span></div></div>
+          <div class="stat-card"><div class="stat-icon"><svg class="i"><use href="#i-megaphone"/></svg></div><div><strong id="stat-pengumuman">—</strong><span>Pengumuman aktif</span></div></div>
+          <div class="stat-card"><div class="stat-icon"><svg class="i"><use href="#i-calendar"/></svg></div><div><strong id="stat-agenda">—</strong><span>Kegiatan mendatang</span></div></div>
         </div>
       </div>
     </section>
@@ -312,24 +312,28 @@
       <div class="container">
         <div class="section-head">
           <div><div class="eyebrow">Tetap terhubung</div><h2>Informasi &amp; Kegiatan RT</h2></div>
-          <p>Contoh tampilan informasi publik</p>
+          <p>Pembaruan terbaru untuk warga</p>
         </div>
         <div class="updates">
           <div class="panel">
             <h3><svg class="i"><use href="#i-megaphone"/></svg> Pengumuman Terbaru</h3>
-            <article class="announcement">
-              <div class="date-badge"><b>—</b><span>Tanggal</span></div>
-              <div><strong>Belum ada pengumuman</strong><p>Pengumuman terbaru dari pengurus RT akan ditampilkan di bagian ini.</p></div>
-            </article>
-            <article class="announcement">
-              <div class="date-badge"><b>—</b><span>Tanggal</span></div>
-              <div><strong>Informasi untuk warga</strong><p>Bagian ini nantinya terhubung dengan data pengumuman yang dikelola admin.</p></div>
-            </article>
+            <div id="list-pengumuman">
+              <article class="announcement">
+                <div class="date-badge"><b>—</b><span>Tanggal</span></div>
+                <div><strong>Belum ada pengumuman</strong><p>Pengumuman terbaru dari pengurus RT akan ditampilkan di bagian ini.</p></div>
+              </article>
+              <article class="announcement">
+                <div class="date-badge"><b>—</b><span>Tanggal</span></div>
+                <div><strong>Informasi untuk warga</strong><p>Bagian ini terhubung dengan data pengumuman yang dikelola admin.</p></div>
+              </article>
+            </div>
           </div>
           <div class="panel">
             <h3><svg class="i"><use href="#i-calendar"/></svg> Agenda Mendatang</h3>
-            <div class="activity-item"><span class="activity-dot"></span><div><strong>Belum ada agenda</strong><span>Jadwal kegiatan RT akan ditampilkan di sini.</span></div></div>
-            <div class="activity-item"><span class="activity-dot"></span><div><strong>Kegiatan lingkungan</strong><span>Admin dapat menambahkan tanggal, waktu, dan lokasi kegiatan.</span></div></div>
+            <div id="list-agenda">
+              <div class="activity-item"><span class="activity-dot"></span><div><strong>Belum ada agenda</strong><span>Jadwal kegiatan RT akan ditampilkan di sini.</span></div></div>
+              <div class="activity-item"><span class="activity-dot"></span><div><strong>Kegiatan lingkungan</strong><span>Admin dapat menambahkan tanggal, waktu, dan lokasi kegiatan.</span></div></div>
+            </div>
           </div>
         </div>
       </div>
