@@ -13,12 +13,12 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --green: #16845b;
-      --dark: #10583f;
-      --bg: #f5f7f6;
-      --text: #25352c;
-      --muted: #849087;
-      --border: #e7ece8;
+      --green: #0e8f8a;
+      --dark: #0b4a4d;
+      --bg: #f4f8f8;
+      --text: #12353a;
+      --muted: #64797c;
+      --border: #e4eceb;
     }
 
     body { font-family: "Plus Jakarta Sans", sans-serif; background: var(--bg); color: var(--text); }
@@ -30,18 +30,18 @@
     .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px 30px; border-bottom: 1px solid rgba(255,255,255,.12); }
     .brand-icon { width: 43px; height: 43px; display: grid; place-items: center; background: rgba(255,255,255,.13); border-radius: 14px; font-size: 24px; }
     .brand-name { font-size: 14px; font-weight: 800; }
-    .brand-caption { font-size: 10px; color: #c1e5d1; margin-top: 5px; }
-    .nav-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; color: #a6d2b9; padding: 25px 12px 11px; }
+    .brand-caption { font-size: 10px; color: #c4e6e3; margin-top: 5px; }
+    .nav-label { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; color: #a2d3cf; padding: 25px 12px 11px; }
     .nav-list { display: grid; gap: 6px; }
-    .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 13px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #d9eee1; transition: background .2s; }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 13px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #c4e6e3; transition: background .2s; }
     .nav-item:hover, .nav-item.active { background: rgba(255,255,255,.14); color: white; }
     .nav-icon { width: 22px; text-align: center; font-size: 17px; }
     .sidebar-bottom { margin-top: auto; padding-top: 25px; }
     .admin-mini { display: flex; align-items: center; gap: 10px; padding: 13px 10px; background: rgba(255,255,255,.09); border-radius: 12px; margin-bottom: 12px; }
-    .avatar { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: #c7ead5; color: var(--dark); display: grid; place-items: center; font-size: 15px; font-weight: 800; }
+    .avatar { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: #c4e6e3; color: var(--dark); display: grid; place-items: center; font-size: 15px; font-weight: 800; }
     .admin-info { min-width: 0; }
     .admin-info strong { display: block; font-size: 11px; overflow-wrap: anywhere; }
-    .admin-info span { display: block; font-size: 10px; color: #c1e5d1; margin-top: 4px; }
+    .admin-info span { display: block; font-size: 10px; color: #c4e6e3; margin-top: 4px; }
     .sidebar-logout { width: 100%; background: transparent; color: #ffdddd; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 11px; font-size: 12px; font-weight: 700; text-align: left; cursor: pointer; }
     .sidebar-logout:hover { background: rgba(255,255,255,.09); }
 
@@ -52,11 +52,11 @@
     .topbar h1 { font-size: 17px; font-weight: 800; }
     .topbar p { font-size: 11px; color: var(--muted); margin-top: 5px; }
     .mobile-menu { display: none; border: 1px solid var(--border); background: white; border-radius: 9px; width: 38px; height: 38px; font-size: 19px; cursor: pointer; }
-    .online-badge { display: flex; align-items: center; gap: 7px; background: #e8f7ed; color: #187748; border-radius: 30px; padding: 8px 11px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .online-badge { display: flex; align-items: center; gap: 7px; background: #e3f4f2; color: #187748; border-radius: 30px; padding: 8px 11px; font-size: 10px; font-weight: 700; white-space: nowrap; }
     .online-dot { width: 7px; height: 7px; background: #20a45c; border-radius: 50%; }
     .content { max-width: 1600px; margin: 0 auto; padding: 30px 34px 40px; }
 
-    .welcome { background: linear-gradient(120deg, #146c4a, #23996a); color: white; padding: 27px 30px; border-radius: 18px; margin-bottom: 28px; }
+    .welcome { background: linear-gradient(120deg, #0a6f6c, #1fa39d); color: white; padding: 27px 30px; border-radius: 18px; margin-bottom: 28px; }
     .welcome-label { display: inline-block; padding: 7px 11px; background: rgba(255,255,255,.15); border-radius: 20px; font-size: 10px; font-weight: 700; letter-spacing: .7px; margin-bottom: 13px; }
     .welcome h2 { font-size: 23px; line-height: 1.5; margin-bottom: 7px; }
     .welcome p { font-size: 12px; line-height: 1.9; color: rgba(255,255,255,.88); }
@@ -67,12 +67,12 @@
 
     .notice { display: none; padding: 13px 16px; border-radius: 10px; font-size: 12px; line-height: 1.7; margin-bottom: 18px; }
     .notice.error { display: block; background: #fff0f0; color: #a52b2b; }
-    .notice.success { display: block; background: #eaf7ed; color: #217346; }
+    .notice.success { display: block; background: #e3f4f2; color: #217346; }
 
     .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
     .summary-card { background: white; padding: 21px; border: 1px solid var(--border); border-radius: 15px; min-width: 0; }
     .summary-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; margin-bottom: 17px; }
-    .icon-green { background: #e5f5eb; }
+    .icon-green { background: #e3f4f2; }
     .icon-orange { background: #fff2df; }
     .icon-blue { background: #e7f1ff; }
     .icon-purple { background: #f0eaff; }
@@ -80,20 +80,20 @@
     .summary-card h2 { font-size: 29px; color: var(--green); }
 
     .panel { background: white; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
-    .panel-heading { padding: 22px; border-bottom: 1px solid #edf1ed; }
+    .panel-heading { padding: 22px; border-bottom: 1px solid #e4eceb; }
     .panel-heading h2 { font-size: 15px; margin-bottom: 7px; }
     .panel-heading p { color: var(--muted); font-size: 11px; line-height: 1.8; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; min-width: 900px; }
-    th, td { padding: 15px; text-align: left; border-bottom: 1px solid #edf1ed; font-size: 11px; vertical-align: top; }
-    th { background: #f9fbf9; color: #6f7d73; font-weight: 700; }
+    th, td { padding: 15px; text-align: left; border-bottom: 1px solid #e4eceb; font-size: 11px; vertical-align: top; }
+    th { background: #f4f8f8; color: #6f7d73; font-weight: 700; }
     td { line-height: 1.8; overflow-wrap: anywhere; }
 
     .status { display: inline-block; padding: 6px 9px; border-radius: 20px; background: #fff4d8; color: #946500; font-size: 10px; font-weight: 700; white-space: nowrap; }
     .status-diproses { background: #e7f1ff; color: #235a9f; }
     .status-selesai { background: #e5f7e9; color: #217346; }
 
-    select { width: 125px; max-width: 100%; padding: 9px; border: 1px solid #dce6dd; border-radius: 8px; background: white; font-size: 11px; outline: none; }
+    select { width: 125px; max-width: 100%; padding: 9px; border: 1px solid #d6e3e1; border-radius: 8px; background: white; font-size: 11px; outline: none; }
     select:focus { border-color: var(--green); }
     select:disabled { opacity: .6; cursor: wait; }
 
@@ -101,7 +101,7 @@
     .judul { font-weight: 700; display: block; margin-bottom: 3px; }
 
     .empty, .loading { padding: 30px; text-align: center; color: var(--muted); font-size: 12px; }
-    footer { text-align: center; padding: 25px 20px; color: #89948d; font-size: 10px; }
+    footer { text-align: center; padding: 25px 20px; color: #64797c; font-size: 10px; }
     .overlay { display: none; }
 
     /* PRATINJAU FOTO */
@@ -138,13 +138,50 @@
       .topbar { padding: 0 13px; }
     }
   </style>
+  <link rel="stylesheet" href="tema.css">
+  <style id="sidebar-theme">
+    /* Sidebar admin: ikon SVG + state aktif seragam (inline agar tidak tergantung css/style.css) */
+    .sidebar { background: linear-gradient(185deg, #0e5a5c 0%, #0b4a4d 55%, #083a3d 100%) !important; }
+    .sidebar .nav-icon, .sidebar .brand-icon { display: inline-grid; place-items: center; flex: none; }
+    .sidebar .nav-icon svg, .sidebar .brand-icon svg {
+      width: 20px; height: 20px; fill: none !important; stroke: currentColor;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .sidebar .brand-icon svg { width: 24px; height: 24px; }
+    .sidebar .brand-icon { color: #fff; }
+    .sidebar .nav-icon { width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.07); background: color-mix(in srgb, currentColor 16%, transparent); font-size: 0; opacity: 1; }
+    .sidebar .nav-icon svg { width: 19px; height: 19px; }
+    .sidebar .nav-item, .sidebar .nav-menu a {
+      display: flex; align-items: center; gap: 12px; border-radius: 12px;
+      color: rgba(255,255,255,.86); transition: background-color .18s ease, color .18s ease;
+    }
+    .sidebar .nav-item:hover, .sidebar .nav-menu a:hover { background: rgba(255,255,255,.09) !important; color: #fff !important; }
+    .sidebar .nav-item.active, .sidebar .nav-menu a.active {
+      background: rgba(255,255,255,.15) !important; color: #fff !important; font-weight: 700;
+      box-shadow: inset 3px 0 0 #f2a33a;
+    }
+    .sidebar a[href="admin.html"] .nav-icon { color: #7ee3da; }
+    .sidebar a[href="kelola-pengumuman.html"] .nav-icon { color: #ffc46b; }
+    .sidebar a[href="kelola-pelayanan.html"] .nav-icon { color: #8fd0ff; }
+    .sidebar a[href="kelola-pengaduan.html"] .nav-icon { color: #ff9db3; }
+    .sidebar a[href="kelola-kontak.html"] .nav-icon { color: #9be58f; }
+    .sidebar a[href="kelola-warga.html"] .nav-icon { color: #c9aaff; }
+    .sidebar a[href="pengumuman.html"] .nav-icon { color: #8fd0ff; }
+    .sidebar a[href="pelayanan.html"] .nav-icon { color: #ffc46b; }
+    .sidebar a[href="profil.html"] .nav-icon { color: #c9aaff; }
+    .sidebar a[href="index.html"] .nav-icon { color: #7ee3da; }
+  </style>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js">
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js">
 </head>
 
 <body>
 
   <aside class="sidebar" id="sidebar">
     <a href="admin.html" class="brand">
-      <div class="brand-icon">⌂</div>
+      <div class="brand-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></div>
       <div>
         <div class="brand-name">Portal Warga RT</div>
         <div class="brand-caption">Sistem Informasi Warga</div>
@@ -153,63 +190,55 @@
 
     <div class="nav-label">MENU UTAMA</div>
 
-    <nav class="nav-list">
-      <a href="admin.html" class="nav-item">
-        <span class="nav-icon">▦</span>
-        <span>Dashboard</span>
-      </a>
+      <nav class="nav-list">
+        <a href="admin.html" class="nav-item">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span>
+          <span>Dashboard</span>
+        </a>
+        <a href="kelola-pengumuman.html" class="nav-item">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+          <span>Kelola Pengumuman</span>
+        </a>
+        <a href="kelola-pelayanan.html" class="nav-item">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg></span>
+          <span>Kelola Pengajuan</span>
+        </a>
+        <a href="kelola-pengaduan.html" class="nav-item active" aria-current="page">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span>Kelola Pengaduan</span>
+        </a>
+        <a href="kelola-kontak.html" class="nav-item">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span>Kontak Pengurus</span>
+        </a>
+        <a href="kelola-warga.html" class="nav-item">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span>Data Warga</span>
+        </a>
+      </nav>
 
-      <a href="kelola-pengumuman.html" class="nav-item">
-        <span class="nav-icon">📢</span>
-        <span>Kelola Pengumuman</span>
-      </a>
+      <div class="nav-label">AKSES WARGA</div>
 
-      <a href="kelola-pelayanan.html" class="nav-item">
-        <span class="nav-icon">📋</span>
-        <span>Kelola Pengajuan</span>
-      </a>
+      <nav class="nav-list">
+        <a href="pengumuman.html" class="nav-item">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+          <span>Lihat Pengumuman</span>
+        </a>
+        <a href="pelayanan.html" class="nav-item">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+          <span>Halaman Pelayanan</span>
+        </a>
+        <a href="profil.html" class="nav-item">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span>Profil Saya</span>
+        </a>
+        <a href="index.html" class="nav-item">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span>
+          <span>Beranda Portal</span>
+        </a>
+      </nav>
 
-      <a href="kelola-pengaduan.html" class="nav-item active">
-        <span class="nav-icon">📣</span>
-        <span>Kelola Pengaduan</span>
-      </a>
-
-      <a href="kelola-warga.html" class="nav-item">
-        <span class="nav-icon">👥</span>
-        <span>Data Warga</span>
-      </a>
-
-      <a href="kelola-kontak.html" class="nav-item">
-        <span class="nav-icon">📞</span>
-        <span>Kontak Pengurus</span>
-      </a>
-    </nav>
-
-    <div class="nav-label">AKSES WARGA</div>
-
-    <nav class="nav-list">
-      <a href="pengumuman.html" class="nav-item">
-        <span class="nav-icon">📄</span>
-        <span>Lihat Pengumuman</span>
-      </a>
-
-      <a href="pelayanan.html" class="nav-item">
-        <span class="nav-icon">📝</span>
-        <span>Halaman Pelayanan</span>
-      </a>
-
-      <a href="profil.html" class="nav-item">
-        <span class="nav-icon">👤</span>
-        <span>Profil Saya</span>
-      </a>
-
-      <a href="index.html" class="nav-item">
-        <span class="nav-icon">🏠</span>
-        <span>Beranda Portal</span>
-      </a>
-    </nav>
-
-    <div class="sidebar-bottom">
+      <div class="sidebar-bottom">
       <div class="admin-mini">
         <div class="avatar" id="adminAvatar">A</div>
         <div class="admin-info">

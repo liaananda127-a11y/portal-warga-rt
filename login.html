@@ -14,8 +14,8 @@
 
     <style>
         :root {
-            --primary: #28685a;
-            --primary-dark: #1d5147;
+            --primary: #0e8f8a;
+            --primary-dark: #0a6f6c;
             --heading: #203f39;
             --text: #75868c;
             --border: #dce5e2;
@@ -166,7 +166,7 @@
 
         .input-wrapper input:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(40, 104, 90, 0.08);
+            box-shadow: 0 0 0 3px rgba(14,143,138, 0.08);
         }
 
         .toggle-password {
@@ -287,6 +287,7 @@
             }
         }
     </style>
+  <link rel="stylesheet" href="tema.css">
 </head>
 
 <body>
@@ -308,7 +309,7 @@
                     >
                         <path
                             d="M12 43L50 12L88 43"
-                            stroke="#28685a"
+                            stroke="#0e8f8a"
                             stroke-width="8"
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -316,16 +317,16 @@
 
                         <path
                             d="M22 39V82H78V39"
-                            stroke="#28685a"
+                            stroke="#0e8f8a"
                             stroke-width="7"
                             stroke-linecap="round"
                             stroke-linejoin="round"
                         />
 
-                        <rect x="37" y="45" width="10" height="10" rx="2" fill="#8FB6A1"/>
-                        <rect x="51" y="45" width="10" height="10" rx="2" fill="#8FB6A1"/>
-                        <rect x="37" y="59" width="10" height="10" rx="2" fill="#8FB6A1"/>
-                        <rect x="51" y="59" width="10" height="10" rx="2" fill="#8FB6A1"/>
+                        <rect x="37" y="45" width="10" height="10" rx="2" fill="#a2d3cf"/>
+                        <rect x="51" y="45" width="10" height="10" rx="2" fill="#a2d3cf"/>
+                        <rect x="37" y="59" width="10" height="10" rx="2" fill="#a2d3cf"/>
+                        <rect x="51" y="59" width="10" height="10" rx="2" fill="#a2d3cf"/>
 
                         <path
                             d="M62 82V70C62 65 65 62 70 62C75 62 78 65 78 70V82"
@@ -334,12 +335,12 @@
 
                         <path
                             d="M72 27C72 15 82 8 93 8C93 21 86 29 72 31"
-                            fill="#8FB6A1"
+                            fill="#a2d3cf"
                         />
 
                         <path
                             d="M72 29L84 16"
-                            stroke="#28685a"
+                            stroke="#0e8f8a"
                             stroke-width="2.5"
                             stroke-linecap="round"
                         />
@@ -534,14 +535,14 @@
 
                 // 3. Arahkan pengguna sesuai role.
                 if (role === "admin") {
-                    message.style.color = "#28685a";
+                    message.style.color = "#0e8f8a";
                     message.textContent =
                         "Login berhasil. Mengalihkan ke dashboard admin...";
 
                     window.location.replace("admin.html");
 
                 } else if (role === "warga") {
-                    message.style.color = "#28685a";
+                    message.style.color = "#0e8f8a";
                     message.textContent =
                         "Login berhasil. Mengalihkan ke halaman warga...";
 
